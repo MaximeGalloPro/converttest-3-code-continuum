@@ -1,0 +1,6 @@
+{"ts":1774991491558,"type":"run_started","agentType":"dryer","name":"etienne"}
+{"ts":1774991491559,"type":"assistant_text","text":"Found 19 source files to analyze"}
+{"ts":1774991491560,"type":"tool_use","tool":"query","input":{"prompt":"Tu es un expert en refactoring et en principes DRY (Don't Repeat Yourself).\n\nAnalyse les fichiers source suivants d'un projet NestJS et identifie:\n\n1. **Code dupliqué** - Blocs de code identiques ou t..."}}
+{"ts":1774991565789,"type":"assistant_text","text":"# Rapport d'analyse DRY — Projet NestJS\n\n---\n\n## Vue d'ensemble\n\nL'analyse révèle **6 problèmes significatifs** de duplication ou d'abstraction manquante, classés par impact décroissant.\n\n---\n\n## 🔴 Problème 1 — `validatePost` et `validatePostInput` partagent 90 % de leur code\n\n**Fichiers concernés :** `src/common/validate.ts` (lignes 1–55 et 57–95)\n\n### Code dupliqué\n\nLes deux fonctions répètent exactement les mêmes vérifications pour `title`, `summary`, `content` et `tags` :\n\n```typescript\n// "}
+{"ts":1774991566375,"type":"assistant_text","text":"Report written to /output/dry-hints.md"}
+{"ts":1774991566375,"type":"run_completed","status":"success","summary":"Found DRY hints in 19 files","durationMs":74817}

@@ -1,0 +1,69 @@
+{
+  "controllers": {
+    "SecurityController": {
+      "source_file": "/input/src/AppBundle/Controller/SecurityController.php",
+      "implementation_file": "/output/src/security/security.controller.ts",
+      "implemented_at": "2026-03-31T20:47:10.536Z",
+      "implemented_by": "alice",
+      "verified_at": "2026-03-31T20:48:04.252Z",
+      "tests_passing": 8,
+      "tests_total": 8
+    },
+    "Admin\\BlogController": {
+      "source_file": "/input/src/AppBundle/Controller/Admin/BlogController.php",
+      "implementation_file": "/output/src/admin\\blog/admin\\blog.controller.ts",
+      "implemented_at": "2026-03-31T21:09:39.711Z",
+      "implemented_by": "baptiste",
+      "verified_at": "2026-03-31T21:09:42.901Z",
+      "tests_passing": 29,
+      "tests_total": 29
+    },
+    "BlogController": {
+      "source_file": "/input/src/AppBundle/Controller/BlogController.php",
+      "implementation_file": "/output/src/blog/blog.controller.ts",
+      "implemented_at": "2026-03-31T21:11:28.208Z",
+      "implemented_by": "carla",
+      "verified_at": "2026-03-31T21:11:31.557Z",
+      "tests_passing": 20,
+      "tests_total": 20
+    }
+  },
+  "entities": {
+    "User": {
+      "source_file": "/input/src/AppBundle/Entity/User.php",
+      "implementation_file": "/output/src/entities/user/",
+      "implemented_at": "2026-03-31T20:34:09.899Z",
+      "implemented_by": "benoit",
+      "verified_at": "2026-03-31T20:34:12.076Z",
+      "tests_passing": 15,
+      "tests_total": 15
+    },
+    "Comment": {
+      "source_file": "/input/src/AppBundle/Entity/Comment.php",
+      "implementation_file": "/output/src/entities/comment/",
+      "implemented_at": "2026-03-31T20:37:48.727Z",
+      "implemented_by": "sergio",
+      "verified_at": "2026-03-31T20:37:50.671Z",
+      "tests_passing": 18,
+      "tests_total": 18
+    },
+    "Tag": {
+      "source_file": "/input/src/AppBundle/Entity/Tag.php",
+      "implementation_file": "/output/src/entities/tag/",
+      "implemented_at": "2026-03-31T20:38:56.849Z",
+      "implemented_by": "estelle",
+      "verified_at": "2026-03-31T20:38:59.000Z",
+      "tests_passing": 10,
+      "tests_total": 10
+    },
+    "Post": {
+      "source_file": "/input/src/AppBundle/Entity/Post.php",
+      "implementation_file": "/output/src/entities/post/",
+      "implemented_at": "2026-03-31T20:42:14.505Z",
+      "implemented_by": "gwenael",
+      "verified_at": "2026-03-31T20:42:16.749Z",
+      "tests_passing": 23,
+      "tests_total": 23
+    }
+  }
+}

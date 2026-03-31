@@ -1,0 +1,174 @@
+{
+  "source": "/input",
+  "language": "php",
+  "framework": "symfony",
+  "controllers": [
+    {
+      "name": "Admin\\BlogController",
+      "source_file": "/input/src/AppBundle/Controller/Admin/BlogController.php",
+      "description": "Tests for admin blog post management endpoints restricted to ROLE_ADMIN: listing posts, creating new posts, viewing post details, editing existing posts, and deleting posts with permission checks.",
+      "routes": [
+        { "method": "GET", "path": "/admin/post/", "action": "indexAction", "route_name": "admin_post_index" },
+        { "method": "GET", "path": "/admin/post/new", "action": "newAction", "route_name": "admin_post_new" },
+        { "method": "POST", "path": "/admin/post/new", "action": "newAction", "route_name": "admin_post_new" },
+        { "method": "GET", "path": "/admin/post/{id}", "action": "showAction", "route_name": "admin_post_show" },
+        { "method": "GET", "path": "/admin/post/{id}/edit", "action": "editAction", "route_name": "admin_post_edit" },
+        { "method": "POST", "path": "/admin/post/{id}/edit", "action": "editAction", "route_name": "admin_post_edit" },
+        { "method": "POST", "path": "/admin/post/{id}/delete", "action": "deleteAction", "route_name": "admin_post_delete" }
+      ],
+      "models_used": ["Post", "User", "Tag"],
+      "test_file": "/output/test/admin-blog.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "BlogController",
+      "source_file": "/input/src/AppBundle/Controller/BlogController.php",
+      "description": "Tests for public blog endpoints: listing paginated posts, serving the RSS feed, displaying individual posts, and submitting comments by authenticated users.",
+      "routes": [
+        { "method": "GET", "path": "/blog/", "action": "indexAction", "route_name": "blog_index" },
+        { "method": "GET", "path": "/blog/rss.xml", "action": "indexAction", "route_name": "blog_rss" },
+        { "method": "GET", "path": "/blog/page/{page}", "action": "indexAction", "route_name": "blog_index_paginated" },
+        { "method": "POST", "path": "/blog/comment/{postSlug}/new", "action": "commentNewAction", "route_name": "comment_new" }
+      ],
+      "models_used": ["Post", "Comment", "User", "Tag"],
+      "test_file": "/output/test/blog.e2e-spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "SecurityController",
+      "source_file": "/input/src/AppBundle/Controller/SecurityController.php",
+      "description": "Tests for authentication endpoints: rendering the login form, handling invalid credentials, and triggering logout for authenticated sessions.",
+      "routes": [
+        { "method": "GET", "path": "/login", "action": "loginAction", "route_name": "security_login" },
+        { "method": "GET", "path": "/logout", "action": "logoutAction", "route_name": "security_logout" }
+      ],
+      "models_used": ["User"],
+      "test_file": "/output/test/security.e2e-spec.ts",
+      "status": "pending"
+    }
+  ],
+  "entities": [
+    {
+      "name": "User",
+      "source_file": "/input/src/AppBundle/Entity/User.php",
+      "description": "Validates User entity constraints: uniqueness of username and email, required fields (fullName, username, email, password), correct roles assignment defaulting to ROLE_USER, and compatibility with Symfony's UserInterface contract.",
+      "repository": "/input/src/AppBundle/Repository/UserRepository.php",
+      "columns": [
+        { "name": "id", "type": "integer", "nullable": false },
+        { "name": "fullName", "type": "string", "nullable": false },
+        { "name": "username", "type": "string", "unique": true, "nullable": false },
+        { "name": "email", "type": "string", "unique": true, "nullable": false },
+        { "name": "password", "type": "string", "nullable": false },
+        { "name": "roles", "type": "json_array", "nullable": false }
+      ],
+      "validations": [],
+      "associations": [],
+      "test_file": "/output/test/models/user.spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "Post",
+      "source_file": "/input/src/AppBundle/Entity/Post.php",
+      "description": "Validates Post entity constraints: required title, summary and content fields, minimum content length of 10 characters, valid publishedAt datetime, maximum 4 tags, and correct ManyToOne/OneToMany/ManyToMany relationships with User, Comment, and Tag.",
+      "repository": "/input/src/AppBundle/Repository/PostRepository.php",
+      "columns": [
+        { "name": "id", "type": "integer", "nullable": false },
+        { "name": "title", "type": "string", "nullable": false },
+        { "name": "slug", "type": "string", "nullable": false },
+        { "name": "summary", "type": "string", "nullable": false },
+        { "name": "content", "type": "text", "nullable": false },
+        { "name": "publishedAt", "type": "datetime", "nullable": false }
+      ],
+      "validations": [
+        "title:NotBlank",
+        "summary:NotBlank",
+        "content:NotBlank",
+        "content:Length(min=10)",
+        "publishedAt:DateTime",
+        "tags:Count(max=4)"
+      ],
+      "associations": [
+        { "type": "ManyToOne", "target": "User", "field": "author", "nullable": false },
+        { "type": "OneToMany", "target": "Comment", "field": "comments", "mapped_by": "post", "orphan_removal": true },
+        { "type": "ManyToMany", "target": "Tag", "field": "tags", "cascade": ["persist"] }
+      ],
+      "test_file": "/output/test/models/post.spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "Comment",
+      "source_file": "/input/src/AppBundle/Entity/Comment.php",
+      "description": "Validates Comment entity constraints: required content between 5 and 10000 characters, anti-spam rule rejecting content containing '@', automatic publishedAt timestamp on creation, and ManyToOne relationships with both Post and User author.",
+      "columns": [
+        { "name": "id", "type": "integer", "nullable": false },
+        { "name": "content", "type": "text", "nullable": false },
+        { "name": "publishedAt", "type": "datetime", "nullable": false }
+      ],
+      "validations": [
+        "content:NotBlank",
+        "content:Length(min=5)",
+        "content:Length(max=10000)",
+        "isLegitComment:IsTrue"
+      ],
+      "associations": [
+        { "type": "ManyToOne", "target": "Post", "field": "post", "inversed_by": "comments", "nullable": false },
+        { "type": "ManyToOne", "target": "User", "field": "author", "nullable": false }
+      ],
+      "test_file": "/output/test/models/comment.spec.ts",
+      "status": "pending"
+    },
+    {
+      "name": "Tag",
+      "source_file": "/input/src/AppBundle/Entity/Tag.php",
+      "description": "Validates Tag entity constraints: unique tag name, correct JSON serialization returning the tag name, string representation via __toString, and inverse ManyToMany relationship with Post.",
+      "columns": [
+        { "name": "id", "type": "integer", "nullable": false },
+        { "name": "name", "type": "string", "unique": true, "nullable": false }
+      ],
+      "validations": [],
+      "associations": [
+        { "type": "ManyToMany", "target": "Post", "field": "posts", "inverse": true }
+      ],
+      "test_file": "/output/test/models/tag.spec.ts",
+      "status": "pending"
+    }
+  ],
+  "repositories": [
+    {
+      "name": "PostRepository",
+      "source_file": "/input/src/AppBundle/Repository/PostRepository.php",
+      "entity": "Post",
+      "custom_methods": [
+        {
+          "name": "findLatest",
+          "signature": "findLatest($page = 1): Pagerfanta",
+          "description": "Returns paginated posts with publishedAt <= now, joining tags, ordered by publishedAt DESC. Page size is Post::NUM_ITEMS (10)."
+        }
+      ]
+    },
+    {
+      "name": "UserRepository",
+      "source_file": "/input/src/AppBundle/Repository/UserRepository.php",
+      "entity": "User",
+      "custom_methods": []
+    }
+  ],
+  "routes_yaml": [
+    {
+      "source_file": "/input/app/config/routing.yml",
+      "entries": [
+        { "name": "homepage", "path": "/", "template": "default/homepage.html.twig" },
+        { "name": "app_bundle_annotations", "resource": "@AppBundle/Controller/", "type": "annotation", "prefix": "/{_locale}" },
+        { "name": "sonata_admin", "resource": "@SonataAdminBundle/Resources/config/routing/sonata_admin.xml", "prefix": "/admin" }
+      ]
+    },
+    {
+      "source_file": "/input/app/config/routing_dev.yml",
+      "entries": [
+        { "name": "_wdt", "resource": "@WebProfilerBundle/Resources/config/routing/wdt.xml", "prefix": "/_wdt" },
+        { "name": "_profiler", "resource": "@WebProfilerBundle/Resources/config/routing/profiler.xml", "prefix": "/_profiler" },
+        { "name": "_errors", "resource": "@TwigBundle/Resources/config/routing/errors.xml", "prefix": "/{_locale}/_error" }
+      ]
+    }
+  ]
+}

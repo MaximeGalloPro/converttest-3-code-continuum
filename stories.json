@@ -1,0 +1,375 @@
+{
+  "generated_at": "2026-03-31T00:00:00.000Z",
+  "generated_by": "story-teller",
+  "domains": [
+    {
+      "name": "authentication",
+      "display_name": "Authentification",
+      "stories": [
+        {
+          "id": "story-controller-SecurityController",
+          "title": "S'authentifier sur la plateforme",
+          "persona": "visiteur",
+          "action": "accéder au formulaire de connexion et me déconnecter de ma session",
+          "benefit": "sécuriser mon accès à la plateforme et protéger mes données personnelles",
+          "source": {
+            "type": "controller",
+            "name": "SecurityController",
+            "source_file": "/input/src/AppBundle/Controller/SecurityController.php"
+          },
+          "test_files": [
+            "/output/test/security.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-001",
+              "description": "GET /login affiche le formulaire de connexion (HTTP 200)",
+              "implemented": false
+            },
+            {
+              "id": "ac-002",
+              "description": "La soumission de credentials invalides retourne une erreur d'authentification sans exposer de détails sensibles",
+              "implemented": false
+            },
+            {
+              "id": "ac-003",
+              "description": "GET /logout déconnecte la session active et redirige l'utilisateur authentifié",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-User",
+          "title": "Gérer les données et contraintes d'un compte utilisateur",
+          "persona": "système",
+          "action": "valider et persister les informations d'un utilisateur en respectant les contraintes d'unicité et d'intégrité",
+          "benefit": "garantir la cohérence des comptes et la compatibilité avec le système de sécurité Symfony",
+          "source": {
+            "type": "entity",
+            "name": "User",
+            "source_file": "/input/src/AppBundle/Entity/User.php"
+          },
+          "test_files": [
+            "/output/test/models/user.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-004",
+              "description": "L'username doit être unique en base de données",
+              "implemented": false
+            },
+            {
+              "id": "ac-005",
+              "description": "L'email doit être unique en base de données",
+              "implemented": false
+            },
+            {
+              "id": "ac-006",
+              "description": "Le champ fullName est obligatoire (non null)",
+              "implemented": false
+            },
+            {
+              "id": "ac-007",
+              "description": "Le champ username est obligatoire (non null)",
+              "implemented": false
+            },
+            {
+              "id": "ac-008",
+              "description": "Le champ email est obligatoire (non null)",
+              "implemented": false
+            },
+            {
+              "id": "ac-009",
+              "description": "Le champ password est obligatoire (non null)",
+              "implemented": false
+            },
+            {
+              "id": "ac-010",
+              "description": "Le champ roles est obligatoire et doit défaut à ROLE_USER",
+              "implemented": false
+            },
+            {
+              "id": "ac-011",
+              "description": "L'entité User est compatible avec le contrat UserInterface de Symfony",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        }
+      ]
+    },
+    {
+      "name": "blog-administration",
+      "display_name": "Administration du blog",
+      "stories": [
+        {
+          "id": "story-controller-AdminBlogController",
+          "title": "Administrer les articles du blog",
+          "persona": "administrateur",
+          "action": "lister, créer, consulter, modifier et supprimer les articles du blog",
+          "benefit": "gérer l'ensemble du contenu éditorial de la plateforme depuis un espace sécurisé",
+          "source": {
+            "type": "controller",
+            "name": "Admin\\BlogController",
+            "source_file": "/input/src/AppBundle/Controller/Admin/BlogController.php"
+          },
+          "test_files": [
+            "/output/test/admin-blog.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-012",
+              "description": "GET /admin/post/ liste tous les articles et est accessible uniquement aux utilisateurs avec ROLE_ADMIN",
+              "implemented": false
+            },
+            {
+              "id": "ac-013",
+              "description": "GET /admin/post/new affiche le formulaire de création d'un nouvel article",
+              "implemented": false
+            },
+            {
+              "id": "ac-014",
+              "description": "POST /admin/post/new soumet et persiste un nouvel article",
+              "implemented": false
+            },
+            {
+              "id": "ac-015",
+              "description": "GET /admin/post/{id} affiche le détail complet d'un article existant",
+              "implemented": false
+            },
+            {
+              "id": "ac-016",
+              "description": "GET /admin/post/{id}/edit affiche le formulaire pré-rempli pour modifier un article",
+              "implemented": false
+            },
+            {
+              "id": "ac-017",
+              "description": "POST /admin/post/{id}/edit soumet et persiste les modifications d'un article existant",
+              "implemented": false
+            },
+            {
+              "id": "ac-018",
+              "description": "POST /admin/post/{id}/delete supprime un article après vérification des permissions (ROLE_ADMIN)",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "high",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-Post",
+          "title": "Valider et persister un article de blog",
+          "persona": "administrateur",
+          "action": "créer un article avec titre, résumé, contenu, date de publication et tags associés",
+          "benefit": "s'assurer que tout article publié respecte les règles éditoriales et les contraintes de données",
+          "source": {
+            "type": "entity",
+            "name": "Post",
+            "source_file": "/input/src/AppBundle/Entity/Post.php"
+          },
+          "test_files": [
+            "/output/test/models/post.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-019",
+              "description": "Le titre est obligatoire (NotBlank)",
+              "implemented": false
+            },
+            {
+              "id": "ac-020",
+              "description": "Le résumé est obligatoire (NotBlank)",
+              "implemented": false
+            },
+            {
+              "id": "ac-021",
+              "description": "Le contenu est obligatoire (NotBlank)",
+              "implemented": false
+            },
+            {
+              "id": "ac-022",
+              "description": "Le contenu doit contenir au minimum 10 caractères",
+              "implemented": false
+            },
+            {
+              "id": "ac-023",
+              "description": "publishedAt doit être une date/heure valide (contrainte DateTime)",
+              "implemented": false
+            },
+            {
+              "id": "ac-024",
+              "description": "Un article ne peut pas avoir plus de 4 tags",
+              "implemented": false
+            },
+            {
+              "id": "ac-025",
+              "description": "Un article doit être lié à un auteur (ManyToOne vers User, non nullable)",
+              "implemented": false
+            },
+            {
+              "id": "ac-026",
+              "description": "Un article peut avoir plusieurs commentaires (OneToMany vers Comment, suppression en cascade)",
+              "implemented": false
+            },
+            {
+              "id": "ac-027",
+              "description": "Un article peut être associé à plusieurs tags (ManyToMany vers Tag, avec cascade persist)",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "high",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-Tag",
+          "title": "Gérer les tags de catégorisation des articles",
+          "persona": "administrateur",
+          "action": "créer et associer des tags uniques aux articles du blog",
+          "benefit": "organiser et catégoriser le contenu pour en faciliter la navigation et la recherche",
+          "source": {
+            "type": "entity",
+            "name": "Tag",
+            "source_file": "/input/src/AppBundle/Entity/Tag.php"
+          },
+          "test_files": [
+            "/output/test/models/tag.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-028",
+              "description": "Le nom d'un tag doit être unique en base de données",
+              "implemented": false
+            },
+            {
+              "id": "ac-029",
+              "description": "La sérialisation JSON d'un tag retourne son nom",
+              "implemented": false
+            },
+            {
+              "id": "ac-030",
+              "description": "La représentation __toString d'un tag retourne son nom",
+              "implemented": false
+            },
+            {
+              "id": "ac-031",
+              "description": "Un tag est lié à plusieurs articles via la relation ManyToMany inverse avec Post",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "low",
+          "feedback_history": []
+        }
+      ]
+    },
+    {
+      "name": "public-blog",
+      "display_name": "Blog public et commentaires",
+      "stories": [
+        {
+          "id": "story-controller-BlogController",
+          "title": "Consulter le blog public et soumettre des commentaires",
+          "persona": "visiteur",
+          "action": "parcourir les articles du blog, accéder au flux RSS et laisser un commentaire sur un article",
+          "benefit": "rester informé du contenu publié et interagir avec la communauté du blog",
+          "source": {
+            "type": "controller",
+            "name": "BlogController",
+            "source_file": "/input/src/AppBundle/Controller/BlogController.php"
+          },
+          "test_files": [
+            "/output/test/blog.e2e-spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-032",
+              "description": "GET /blog/ liste les articles publiés avec pagination (HTTP 200)",
+              "implemented": false
+            },
+            {
+              "id": "ac-033",
+              "description": "GET /blog/rss.xml retourne un flux RSS valide des articles",
+              "implemented": false
+            },
+            {
+              "id": "ac-034",
+              "description": "GET /blog/page/{page} retourne la page paginée correspondante des articles",
+              "implemented": false
+            },
+            {
+              "id": "ac-035",
+              "description": "POST /blog/comment/{postSlug}/new soumet un commentaire par un utilisateur authentifié",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "medium",
+          "feedback_history": []
+        },
+        {
+          "id": "story-entity-Comment",
+          "title": "Valider et persister un commentaire sur un article",
+          "persona": "utilisateur authentifié",
+          "action": "soumettre un commentaire textuel sur un article en respectant les règles de contenu",
+          "benefit": "contribuer au débat tout en protégeant la communauté contre le spam et les contenus non conformes",
+          "source": {
+            "type": "entity",
+            "name": "Comment",
+            "source_file": "/input/src/AppBundle/Entity/Comment.php"
+          },
+          "test_files": [
+            "/output/test/models/comment.spec.ts"
+          ],
+          "acceptance_criteria": [
+            {
+              "id": "ac-036",
+              "description": "Le contenu du commentaire est obligatoire (NotBlank)",
+              "implemented": false
+            },
+            {
+              "id": "ac-037",
+              "description": "Le contenu doit contenir au minimum 5 caractères",
+              "implemented": false
+            },
+            {
+              "id": "ac-038",
+              "description": "Le contenu ne peut pas dépasser 10 000 caractères",
+              "implemented": false
+            },
+            {
+              "id": "ac-039",
+              "description": "Le contenu ne doit pas contenir le caractère '@' (règle anti-spam isLegitComment:IsTrue)",
+              "implemented": false
+            },
+            {
+              "id": "ac-040",
+              "description": "Le champ publishedAt est automatiquement défini à la date/heure de création",
+              "implemented": false
+            },
+            {
+              "id": "ac-041",
+              "description": "Un commentaire doit être lié à un article (ManyToOne vers Post, non nullable)",
+              "implemented": false
+            },
+            {
+              "id": "ac-042",
+              "description": "Un commentaire doit avoir un auteur (ManyToOne vers User, non nullable)",
+              "implemented": false
+            }
+          ],
+          "estimated_complexity": "medium",
+          "feedback_history": []
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_stories": 7,
+    "by_status": {
+      "pending": 7,
+      "in_progress": 0,
+      "done": 0
+    }
+  }
+}
